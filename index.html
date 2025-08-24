@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalman Target Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Kalman Target Tracker</h1>
+      <p>Track a noisy moving target with a 2D constant-velocity Kalman filter.</p>
+    </header>
+
+    <section class="layout">
+      <div class="canvas-card">
+        <div class="toolbar">
+          <button id="toggleBtn">Start</button>
+          <button id="resetBtn">Reset</button>
+          <button id="randomPathBtn">Random Path</button>
+        </div>
+        <canvas id="trackCanvas" width="1080" height="620"></canvas>
+      </div>
+
+      <aside class="panel">
+        <h2>Noise Settings</h2>
+        <label>Measurement Noise <strong id="measValue">18</strong>
+          <input id="measRange" type="range" min="2" max="40" step="1" value="18">
+        </label>
+        <label>Process Noise <strong id="procValue">0.6</strong>
+          <input id="procRange" type="range" min="0.05" max="2" step="0.05" value="0.6">
+        </label>
+
+        <h2>Metrics</h2>
+        <div class="stats">
+          <article><span>Status</span><strong id="statusStat">idle</strong></article>
+          <article><span>Frame</span><strong id="frameStat">0</strong></article>
+          <article><span>RMSE Raw</span><strong id="rawErrStat">0.00</strong></article>
+          <article><span>RMSE Filtered</span><strong id="kalErrStat">0.00</strong></article>
+        </div>
+
+        <h2>Legend</h2>
+        <ul>
+          <li>White: true target trajectory</li>
+          <li>Yellow: noisy measurements</li>
+          <li>Cyan: Kalman estimate</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
